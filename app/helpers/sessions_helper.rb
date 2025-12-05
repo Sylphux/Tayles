@@ -6,8 +6,7 @@ module SessionsHelper
         s
     end
 
-    def node_edit_perm(node) # can current user edit this node or not ?
-        # si créateur du node
+    def node_edit_perm(node)
         for world in current_user.worlds
             if node.world == world
                 return true
@@ -59,7 +58,7 @@ module SessionsHelper
             for user in team.users do
                 if !(user.secrets.include? secret)
                     result.push(team)
-                    break # goes to scan next team
+                    break
                 end
             end
         end
@@ -69,7 +68,7 @@ module SessionsHelper
     def users_who_dont_know_secret(secret, teams)
         result = []
         for team in teams do
-            for user in team.users do # ne vérifie pas si user connait déjà le node ou pas. Donc si on débloque le secret il faut aussi débloquer le node en mm temps.
+            for user in team.users do
                 if !(user.secrets.include? secret)
                     if !(result.include? user)
                         result.push(user)
@@ -125,13 +124,6 @@ module SessionsHelper
     end
 
     def user_teams(n) # returns the team on which user is exploring the world
-        # for t in n.world.teams do
-        #     for u in t.users do
-        #         if u == current_user
-        #             return t
-        #         end
-        #     end
-        # end
         current_user.teams.where(world_id: n.world.id)
     end
 
@@ -157,7 +149,7 @@ module SessionsHelper
         nil
     end
 
-    def has_not_discovered_node(node) # return les membres des teams du monde qui n'ont pas encore découvert le node
+    def has_not_discovered_node(node)
         result = []
         for team in node.world.teams
             for user in team.users do

@@ -8,8 +8,8 @@ class TeamsController < ApplicationController
   def show
     @team = Team.find(params[:id])
     @owned = team_belongs_to_user(@team)
-    @available_characters = [] # simple liste de characters dispos
-    @dropdown_chars = [] # pret à utiliser dans le dropdown
+    @available_characters = []
+    @dropdown_chars = []
     for char in @team.world.nodes.where(node_type: "Character") do
       if char.team_linkers == []
         @available_characters.push(char)
@@ -57,38 +57,22 @@ class TeamsController < ApplicationController
 
   # DELETE /teams/1 or /teams/1.json
   def destroy
-    puts "### Destroy team ###"
-    puts params
-
     team_world = @team.world.node
-
     for invite in @team.team_invites do
       invite.destroy!
-      puts "### Destroyed invites ###"
     end
-
     for link in @team.team_linkers do
       link.destroy!
-      puts "### Destroyed links ###"
     end
-
     if @team.destroy!
       redirect_to node_path(team_world.id)
     end
-
-    # @team.destroy!
-
-    # respond_to do |format|
-    #   format.html { redirect_to teams_path, notice: "Team was successfully destroyed.", status: :see_other }
-    #   format.json { head :no_content }
-    # end
   end
 
   private
 
     def verify_show_access
       team = Team.find(params[:id])
-
       if team_belongs_to_user(team) == false && team_is_explored(team) == false
         redirect_to :dashboard
       end

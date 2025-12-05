@@ -23,10 +23,6 @@ private
 
 def verify_show_access
     if params[:id].to_i != current_user.id
-        puts "params"
-        puts params[:id]
-        puts "user id"
-        puts current_user.id
         redirect_to :dashboard
     end
 end

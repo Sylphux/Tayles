@@ -1,7 +1,7 @@
 <section>
   <div class="section-content">
     <h2>Management panel</h2>
-      <%if @user_can_edit%> <%# section où on peut manage des trucs par rapport au node %>
+      <%if @user_can_edit%>
         <%= link_to "New secret for this node", new_secret_path({node_id: @node.id}) %><br>
         <%if @node.node_type == "World"%>
           <p><strong>Create a new node :</strong></p>

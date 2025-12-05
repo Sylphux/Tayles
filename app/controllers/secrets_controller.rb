@@ -18,20 +18,9 @@ class SecretsController < ApplicationController
   # POST /secrets or /secrets.json
   def create
     @secret = Secret.new(secret_params)
-
     if @secret.save
       redirect_to node_path(Node.find(secret_params[:node_id]))
     end
-
-    # respond_to do |format|
-    #   if @secret.save
-    #     format.html { redirect_to @secret, notice: "Secret was successfully created." }
-    #     format.json { render :show, status: :created, location: @secret }
-    #   else
-    #     format.html { render :new, status: :unprocessable_entity }
-    #     format.json { render json: @secret.errors, status: :unprocessable_entity }
-    #   end
-    # end
   end
 
   # PATCH/PUT /secrets/1 or /secrets/1.json
@@ -39,17 +28,6 @@ class SecretsController < ApplicationController
     if @secret.update(secret_params)
       redirect_to node_path(@secret.node.id)
     end
-
-    # respond_to do |format|
-    #   if @secret.update(secret_params)
-    #     redirect_to node_path(@secret.node.id)
-    #     # format.html { redirect_to @secret.node, notice: "Secret was successfully updated.", status: :see_other }
-    #     # format.json { render :show, status: :ok, location: @secret }
-    #   else
-    #     format.html { render :edit, status: :unprocessable_entity }
-    #     format.json { render json: @secret.errors, status: :unprocessable_entity }
-    #   end
-    # end
   end
 
   # DELETE /secrets/1 or /secrets/1.json
@@ -63,11 +41,6 @@ class SecretsController < ApplicationController
     if @secret.destroy!
       redirect_to node_path(node.id)
     end
-
-    # respond_to do |format|
-    #   format.html { redirect_to secrets_path, notice: "Secret was successfully destroyed.", status: :see_other }
-    #   format.json { head :no_content }
-    # end
   end
 
   private

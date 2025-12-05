@@ -13,11 +13,9 @@
   <% end %>
 
   <div>
-    <%# <%= form.label :name %>
     <%= form.text_field :name, class: "title-input", placeholder: "Team name" %>
   </div>
   <div>
-    <%# <%= form.label :description %>
     <%= form.text_area :description, class: "description-text-input", placeholder: "Team description" %>
   </div>
   <%= form.hidden_field :world_id, value: Node.find(params[:world_id]).world_id %> 

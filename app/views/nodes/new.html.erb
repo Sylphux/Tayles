@@ -1,9 +1,9 @@
-<%type = nil%> <%# en gros on vérifie que le node type est dans un format autorisé %>
+<%type = nil%>
 <%if params[:node_type]%>
   <%type = verify_new_node_format(params[:node_type])%> 
 <%end%>
 
-<%world_id = nil%> <%# on vérifie que user a le droit de créer un node dans ce monde %>
+<%world_id = nil%>
 <%if params[:world_id] && node_belongs_to_user?(Node.find(params[:world_id]))%>
   <%world_id = params[:world_id]%>
 <%end%>
@@ -12,7 +12,6 @@
     <div class="section-content">
       <%if type == nil%>
         <h1>New Node</h1>
-        <%# dans ce cas définir plus bas le node type %>
       <%else%>
         <h1>New <%=type%></h1>
       <%end%>

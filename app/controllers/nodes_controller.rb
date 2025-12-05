@@ -27,14 +27,12 @@ class NodesController < ApplicationController
       @teams = @node.world.teams
       @node_unknowing = has_not_discovered_node(@node)
       @node_knowing = @node.users
-      puts "### For USERS WORLD : Node knowing : #{@node_knowing}###"
     else
       @teams = current_user.teams.where(world: @node.world)
       for team in @teams do
         for user in team.users do
           if user.nodes.include? @node
             if !(@node_knowing.include? user)
-              puts "### Pushing user #{user.username} ###"
               @node_knowing.push(user)
             end
           else
@@ -67,14 +65,11 @@ class NodesController < ApplicationController
 
   # POST /nodes or /nodes.json
   def create
-    puts "### Create function ###"
-    puts params
     node_spec = node_params
 
     if node_spec[:node_type] == "World"
 
       if current_user.worlds.count < 2 || current_user.subscribed == true
-        puts "### World type node ###"
         node_spec[:world_id] = nil
         # on crée à la fois un node world et son object world associé avec les mêmes specs
         new_world_node = Node.new(node_spec)
@@ -97,24 +92,20 @@ class NodesController < ApplicationController
       end
 
     else # si ce n'est pas un world mais un node commun
-      puts "### Common node ###"
       new_node = Node.new(node_spec)
       new_node.world_id = Node.find(node_spec[:world_id]).world_id
       savestate = false
       if new_node.save
-        puts "### Success saving new node ###"
         savestate = true
       end
 
       if params[:user_id]
-        puts "### Is a user character node ###"
         savestate = false
         for link in Team.find(params[:team_id]).team_linkers.where(user_id: params[:user_id])
           if link.node_id == nil
             link.node_id = new_node.id
             if link.save && KnownNode.create(user_id: params[:user_id], node_id: new_node.id)
               savestate = true
-              puts "### Node attributed to user in team #{link.team.name} and discovered ###"
             end
           end
         end
@@ -134,14 +125,10 @@ class NodesController < ApplicationController
 
   # PATCH/PUT /nodes/1 or /nodes/1.json
   def update
-    puts "### in patch ###"
-    puts params
     if params[:node_action] == "Dissociate" # dissociation de user et personnage
-      puts "### Dissociate action ###"
       for team_link in @node.team_linkers do
         team_link.node_id = nil
         team_link.save
-        puts "### Team Link erased ###"
       end
       redirect_to @node
     else
@@ -150,7 +137,6 @@ class NodesController < ApplicationController
       if @node.node_type == "World"
         world_params = { world_name: params_set[:node_title], description: params_set[:public_description] }
         if @node.world.update(world_params)
-          puts "### World params updated with node ###"
         end
       end
 
@@ -183,7 +169,6 @@ class NodesController < ApplicationController
       WorldDeleter.call(@node.world)
     end
     if @node.destroy!
-      puts "### Node successfully destroyed ##"
       if type != "World"
         redirect_to node_path(world_node.id)
       else

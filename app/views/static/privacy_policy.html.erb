@@ -4,7 +4,11 @@
 <section>
     <div class="section-content">
         <h2>About the data we are collecting</h2>
-        <p>We do not collect any data except the content that you create on the website. This data is conserved until you delete it or until you delete your account completely. This data is shared with nobody. You can acces, rectify or delete your data using <%=link_to "this link", edit_user_registration_path(current_user.id)%>.</p>
+        <p>We do not collect any data except the content that you create on the website. This data is conserved until you delete it or until you delete your account completely. This data is shared with nobody. You can acces, rectify or delete your data
+        <%if current_user%>
+         using <%=link_to "this link", edit_user_registration_path(current_user.id)%>
+        <%end%>
+        </p>
         <h2>How is your data protected</h2>
         <p>You password is encrypted and cannot be seen neither by us or by you once it's saved in our database. We cannot decrypt or find your password. If you forget your password, you must create a new one.</p>
     </div>

@@ -21,7 +21,7 @@
         <p><small>This world has a total of <%= count[:nodes]%> nodes and <%= count[:secrets]%> secrets.</small></p>
     </div>
 
-    <div class="section-content"> <%# section for nodes %>
+    <div class="section-content">
         <%nodes_to_show = []%>
         <%if owned%>
             <%for n in w.world.nodes do%>

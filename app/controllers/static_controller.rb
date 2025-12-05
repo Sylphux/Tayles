@@ -46,7 +46,7 @@ class StaticController < ApplicationController
 
   private
 
-  def redirect_to_dashboard # si connecté on veut pas aller sur la page home, on renvoie sur dashboard
+  def redirect_to_dashboard
     if user_signed_in?
       redirect_to :dashboard
     end
