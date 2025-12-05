@@ -17,6 +17,11 @@ Rails.application.routes.draw do
   post "/checkout", to: "checkout#create"
   post "/webhooks/stripe", to: "checkout#webhook"
   get "/premium", to: "static#premium"
+  get "/cookie_policy", to: "static#cookie_policy"
+  get "/legal_notice", to: "static#legal_notice"
+  get "/privacy_policy", to: "static#privacy_policy"
+  get "/terms_of_service", to: "static#terms_of_service"
+  resources :users
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

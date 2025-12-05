@@ -8,9 +8,22 @@
     <%= render "team_invites", invites: TeamInvite.where(invited_email_id: current_user.email, status: "Pending")%>
 <%end%>
 
+<%if @my_worlds == []%>
+    <%= render "first_world"%>
+<%end%>
+
 <%for w in @my_worlds do%>
     <%= render "world-section", w: w, owned: true %>
 <%end%>
+
+<%if @my_worlds.count == 2 && current_user.subscribed == false%>
+    <%= render "get_premium"%>
+<%end%>
+
+<%if @explored_worlds == []%>
+    <%= render "get_invited"%>
+<%end%>
+
 <%for w in @explored_worlds do%>
     <%= render "world-section", w: w, owned: false %>
 <%end%>

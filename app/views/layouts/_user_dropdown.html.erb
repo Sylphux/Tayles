@@ -1,0 +1,7 @@
+<div class="navdrop">
+    <a class="navdrop-link">User</a>
+    <div class="navdrop-content">
+        <%= link_to "User profile", user_path(current_user.id)%>
+        <%= link_to "Log out", destroy_user_session_path, data: {turbo_method: :delete} %>
+    </div>
+</div>

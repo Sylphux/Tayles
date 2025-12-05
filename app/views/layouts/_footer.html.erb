@@ -1,7 +1,11 @@
 <footer> <%# Les div s'agencent toutes seules en space between %>
     <div>
         <p>A project by Pablo MASIP and Joseph LOGAN.</p>
-        <p>Tous droits réservés.</p>
+        <p>All rights reserved.</p>
+        <%=link_to "Terms of service", terms_of_service_path%><br>
+        <%=link_to "Privacy Policy", privacy_policy_path%><br>
+        <%=link_to "Cookie Policy", cookie_policy_path%><br>
+        <%=link_to "Legal Notice", legal_notice_path%><br>
     </div>
     <div>
         <p>Visit our <a href="https://github.com/Sylphux/Tayles">GitHub page</a></p>

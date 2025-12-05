@@ -20,6 +20,18 @@ class StaticController < ApplicationController
     end
   end
 
+  def legal_notice
+  end
+
+  def privacy_policy
+  end
+
+  def terms_of_service
+  end
+
+  def cookie_policy
+  end
+
   def about
   end
 

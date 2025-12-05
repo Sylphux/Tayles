@@ -25,9 +25,22 @@ class Users::RegistrationsController < Devise::RegistrationsController
   # end
 
   # DELETE /resource
-  # def destroy
-  #   super
-  # end
+  def destroy
+    for w in current_user.worlds do
+      WorldDeleter.call(w)
+      w.node&.destroy!
+    end
+    for known in current_user.known_nodes do
+      known.destroy!
+    end
+    for known in current_user.known_secrets do
+      known.destroy!
+    end
+    for linker in current_user.team_linkers do
+      linker.destroy!
+    end
+    super
+  end
 
   # GET /resource/cancel
   # Forces the session data which is usually expired after sign

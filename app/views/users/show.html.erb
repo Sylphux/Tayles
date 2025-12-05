@@ -1,0 +1,39 @@
+<section class="wide-section-small">
+    <div class="section-content">
+        <h1><%=current_user.username%></h1>
+    </div>
+</section>
+<section>
+    <div class="section-content">
+        <h2>User information</h2>
+        <p>
+            <strong>Username : </strong><%=current_user.username%><br>
+            <strong>Email adress : </strong><%=current_user.email%><br>
+            <strong>Account creation : </strong><%=current_user.created_at%><br>
+            <strong>Last update : </strong><%=current_user.updated_at%><br>
+            <strong>Premium status : </strong>
+            <%if current_user.subscribed%>
+                You are a premium user ✨
+            <%else%>
+                You are not premium. You can only create 2 worlds. <%= link_to "Get premium now !", "/premium" %>
+            <%end%>
+        </p>
+            <p><%=link_to "Edit user account", edit_user_registration_path(current_user.id)%></p>
+        <p>
+    </div>
+</section>
+
+<section>
+    <div class="section-content">
+        <h2>User statistics</h2>
+        <p>
+            <strong>Worlds created : </strong><%=current_user.worlds.count%><br>
+            <strong>Nodes created : </strong><%=@nodes_created%><br>
+            <strong>Secrets created : </strong><%=@secrets_created%><br>
+            <strong>Nodes discovered : </strong><%=current_user.nodes.count%><br>
+            <strong>Secrets discovered : </strong><%=current_user.secrets.count%><br>
+            <strong>Teams joined : </strong><%=current_user.teams.count%><br>
+            <strong>Characters played : </strong><%=@characters_played.count%><br>
+        </p>
+    </div>
+</section>

@@ -169,38 +169,19 @@ class NodesController < ApplicationController
   # DELETE /nodes/1 or /nodes/1.json
   def destroy
     world_node = @node.world.node
+    type = @node.node_type
     for known in @node.known_nodes do # delete les découvertes de ce noeud
       known.destroy!
-      puts "### découverte destroyed ###"
     end
     if @node.node_type == "Character"
-      for team_link in @node.team_linkers do # delete les associations avec des joueurs si personnage
+      for team_link in @node.team_linkers do
         team_link.node_id = nil
         team_link.save
-        puts "### Team Link erased ###"
       end
     end
     if @node.node_type == "World" # si le node est une monde
-      for ownership in @node.world.world_owners do # On delete les ownership
-        ownership.destroy!
-      end
-      the_world = @node.world
-      for team in the_world.teams do # on delete les teams du monde et les invitations en cours
-        for invite in team.team_invites do
-          invite.destroy!
-          puts "### Invite destroyed ###"
-        end
-        team.destroy!
-        puts "### Team destroyed ##"
-      end
-      the_world.node_id = nil # dissociation world et node
-      @node.world_id = nil # dissociation world et node
-      if the_world.save && @node.save # si dissociation réussie
-        the_world.destroy!
-        puts "### world destroyed ###"
-      end
+      WorldDeleter.call(@node.world)
     end
-    type = @node.node_type
     if @node.destroy!
       puts "### Node successfully destroyed ##"
       if type != "World"
@@ -209,12 +190,6 @@ class NodesController < ApplicationController
         redirect_to :dashboard
       end
     end
-    # @node.destroy!
-
-    # respond_to do |format|
-    #   format.html { redirect_to nodes_path, notice: "Node was successfully destroyed.", status: :see_other }
-    #   format.json { head :no_content }
-    # end
   end
 
   private
